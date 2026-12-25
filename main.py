@@ -1,5 +1,16 @@
 from manager import TaskManager
+from fastapi import FastAPI
+from db import get_connection
 
+app = FastAPI()
+
+@app.get("/health/db")
+def db_health():
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT 1;")
+            row = cur.fetchone()
+    return {"db": "ok", "result": row[0]}
 
 def display_menu():
     print("\n--- Smart Study & Task Manager ---")

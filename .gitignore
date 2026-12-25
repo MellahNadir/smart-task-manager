@@ -1,4 +1,7 @@
 __pycache__/
 *.pyc
 tasks.json
+.env
 venv/
+.venv/
+.DS_Store
